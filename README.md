@@ -5,6 +5,14 @@
 </p>
 
 <p align="center">
+  <strong>English</strong> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.ja.md">日本語</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/bunta-expert/git-path-audit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/bunta-expert/git-path-audit/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://pkg.go.dev/github.com/bunta-expert/git-path-audit"><img alt="Go Reference" src="https://pkg.go.dev/badge/github.com/bunta-expert/git-path-audit.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
@@ -74,7 +82,7 @@ The exact conditions, severities, and known trade-offs are documented in the [ru
 
 `--stdin0` does not invoke Git and can be used without Git installed.
 
-After the `v0.0.1` tag is published, install the tagged release:
+Install the tagged release:
 
 ```bash
 go install github.com/bunta-expert/git-path-audit/cmd/git-path-audit@v0.0.1
@@ -221,7 +229,7 @@ git-path-audit scan --strict
 
 ## GitHub Actions
 
-After `v0.0.1` is published, a minimal check can install the pinned release and audit the checked-out index:
+A minimal check can install the pinned release and audit the checked-out index:
 
 ```yaml
 name: Path portability
