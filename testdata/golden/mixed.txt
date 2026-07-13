@@ -1,0 +1,5 @@
+ERROR GPA102 unicode-normalization-collision: "docs/한글.md" — paths collide after Unicode NFC and NFD normalization related=["docs/한글.md"] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa102--unicode-normalization-collision]
+ERROR GPA103 ascii-case-collision: "Foo" — paths collide after ASCII-only case folding related=["foo"] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa103--ascii-case-collision]
+WARNING GPA101 non-nfc-path: "docs/한글.md" — path is not NFC; affected component indexes: 1 [component=1] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa101--non-nfc-path]
+WARNING GPA104 unicode-casefold-collision: "docs/한글.md" — paths may collide after NFC plus Unicode full case folding; filesystem behavior varies related=["docs/한글.md"] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa104--unicode-casefold-collision]
+Scanned 4 unique path(s): 2 error(s), 2 warning(s), 0 note(s).

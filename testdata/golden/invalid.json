@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "git-path-audit",
+    "version": "0.0.1"
+  },
+  "source": {
+    "kind": "stdin0"
+  },
+  "summary": {
+    "paths_scanned": 1,
+    "errors": 1,
+    "warnings": 0,
+    "notes": 0
+  },
+  "findings": [
+    {
+      "rule_id": "GPA001",
+      "severity": "error",
+      "title": "invalid-utf8",
+      "message": "path contains invalid UTF-8 at byte offset 4",
+      "help_uri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa001--invalid-utf8",
+      "primary": {
+        "raw_path_base64": "YmFkL/8=",
+        "display_path": "bad/\\xFF"
+      },
+      "offset": 4
+    }
+  ]
+}

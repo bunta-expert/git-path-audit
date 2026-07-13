@@ -1,0 +1,356 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "git-path-audit",
+          "semanticVersion": "0.0.1",
+          "rules": [
+            {
+              "id": "GPA001",
+              "name": "invalid-utf8",
+              "shortDescription": {
+                "text": "Path bytes are not valid UTF-8"
+              },
+              "fullDescription": {
+                "text": "Use a valid UTF-8 repository path name."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa001--invalid-utf8",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "confidence": "definite"
+              }
+            },
+            {
+              "id": "GPA101",
+              "name": "non-nfc-path",
+              "shortDescription": {
+                "text": "Path is not Unicode NFC"
+              },
+              "fullDescription": {
+                "text": "Consider an NFC spelling while preserving intentional language semantics."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa101--non-nfc-path",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "confidence": "heuristic"
+              }
+            },
+            {
+              "id": "GPA102",
+              "name": "unicode-normalization-collision",
+              "shortDescription": {
+                "text": "Paths collide after Unicode normalization"
+              },
+              "fullDescription": {
+                "text": "Rename one path so canonical normalization cannot make the names equal."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa102--unicode-normalization-collision",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "confidence": "definite"
+              }
+            },
+            {
+              "id": "GPA103",
+              "name": "ascii-case-collision",
+              "shortDescription": {
+                "text": "Paths collide after ASCII case folding"
+              },
+              "fullDescription": {
+                "text": "Choose names that differ by more than ASCII letter case."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa103--ascii-case-collision",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "confidence": "definite"
+              }
+            },
+            {
+              "id": "GPA104",
+              "name": "unicode-casefold-collision",
+              "shortDescription": {
+                "text": "Paths may collide after Unicode case folding"
+              },
+              "fullDescription": {
+                "text": "Review non-ASCII case equivalents for target filesystems and tools."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa104--unicode-casefold-collision",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "confidence": "heuristic"
+              }
+            },
+            {
+              "id": "GPA105",
+              "name": "bidi-control",
+              "shortDescription": {
+                "text": "Path contains a bidirectional control"
+              },
+              "fullDescription": {
+                "text": "Remove the control unless its display behavior is intentional and reviewed."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa105--bidi-control",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "confidence": "heuristic"
+              }
+            },
+            {
+              "id": "GPA202",
+              "name": "windows-control-character",
+              "shortDescription": {
+                "text": "Path contains an ASCII control character"
+              },
+              "fullDescription": {
+                "text": "Remove the control byte from the component."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa202--windows-control-character",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "confidence": "definite"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GPA001",
+          "level": "error",
+          "message": {
+            "text": "path contains invalid UTF-8 at byte offset 4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad/%FF"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "YmFkL/8=",
+            "display_path": "bad/\\xFF",
+            "offset": 4
+          }
+        },
+        {
+          "ruleId": "GPA102",
+          "level": "error",
+          "message": {
+            "text": "paths collide after Unicode NFC and NFD normalization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/%E1%84%92%E1%85%A1%E1%86%AB%E1%84%80%E1%85%B3%E1%86%AF.md"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/%ED%95%9C%EA%B8%80.md"
+                }
+              },
+              "message": {
+                "text": "collision peer docs/\uD55C\uAE00.md"
+              },
+              "properties": {
+                "raw_path_base64": "ZG9jcy/tlZzquIAubWQ=",
+                "display_path": "docs/\uD55C\uAE00.md"
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "ZG9jcy/hhJLhhaHhhqvhhIDhhbPhhq8ubWQ=",
+            "display_path": "docs/\u1112\u1161\u11AB\u1100\u1173\u11AF.md"
+          }
+        },
+        {
+          "ruleId": "GPA103",
+          "level": "error",
+          "message": {
+            "text": "paths collide after ASCII-only case folding"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Foo.ts"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/foo.ts"
+                }
+              },
+              "message": {
+                "text": "collision peer src/foo.ts"
+              },
+              "properties": {
+                "raw_path_base64": "c3JjL2Zvby50cw==",
+                "display_path": "src/foo.ts"
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "c3JjL0Zvby50cw==",
+            "display_path": "src/Foo.ts"
+          }
+        },
+        {
+          "ruleId": "GPA202",
+          "level": "error",
+          "message": {
+            "text": "path contains 1 Windows-forbidden ASCII control byte occurrence(s) across 1 affected component(s); first is byte 0x1B"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ansi%1B%5B31m"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "YW5zaRtbMzFt",
+            "display_path": "ansi\\x1B[31m",
+            "component_index": 0,
+            "offset": 4
+          }
+        },
+        {
+          "ruleId": "GPA202",
+          "level": "error",
+          "message": {
+            "text": "path contains 1 Windows-forbidden ASCII control byte occurrence(s) across 1 affected component(s); first is byte 0x0A"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "line%0Abreak"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "bGluZQpicmVhaw==",
+            "display_path": "line\\x0Abreak",
+            "component_index": 0,
+            "offset": 4
+          }
+        },
+        {
+          "ruleId": "GPA101",
+          "level": "warning",
+          "message": {
+            "text": "path is not NFC; affected component indexes: 1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/%E1%84%92%E1%85%A1%E1%86%AB%E1%84%80%E1%85%B3%E1%86%AF.md"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "ZG9jcy/hhJLhhaHhhqvhhIDhhbPhhq8ubWQ=",
+            "display_path": "docs/\u1112\u1161\u11AB\u1100\u1173\u11AF.md",
+            "component_index": 1
+          }
+        },
+        {
+          "ruleId": "GPA104",
+          "level": "warning",
+          "message": {
+            "text": "paths may collide after NFC plus Unicode full case folding; filesystem behavior varies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/%E1%84%92%E1%85%A1%E1%86%AB%E1%84%80%E1%85%B3%E1%86%AF.md"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docs/%ED%95%9C%EA%B8%80.md"
+                }
+              },
+              "message": {
+                "text": "collision peer docs/\uD55C\uAE00.md"
+              },
+              "properties": {
+                "raw_path_base64": "ZG9jcy/tlZzquIAubWQ=",
+                "display_path": "docs/\uD55C\uAE00.md"
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "ZG9jcy/hhJLhhaHhhqvhhIDhhbPhhq8ubWQ=",
+            "display_path": "docs/\u1112\u1161\u11AB\u1100\u1173\u11AF.md"
+          }
+        },
+        {
+          "ruleId": "GPA105",
+          "level": "warning",
+          "message": {
+            "text": "path contains 1 bidirectional control occurrence(s) across 1 affected component(s); first is U+202E RIGHT-TO-LEFT OVERRIDE at scalar offset 2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rtl/ab%E2%80%AEcd"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "cnRsL2Fi4oCuY2Q=",
+            "display_path": "rtl/ab\\u{202E}cd",
+            "component_index": 1,
+            "offset": 2
+          }
+        }
+      ]
+    }
+  ]
+}

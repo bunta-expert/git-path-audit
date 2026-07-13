@@ -1,0 +1,4 @@
+ERROR GPA001 invalid-utf8: "x/\xFF" — path contains invalid UTF-8 at byte offset 2 [offset=2] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa001--invalid-utf8]
+ERROR GPA202 windows-control-character: "line\x0Abreak" — path contains 1 Windows-forbidden ASCII control byte occurrence(s) across 1 affected component(s); first is byte 0x0A [component=0] [offset=4] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa202--windows-control-character]
+WARNING GPA105 bidi-control: "rtl/ab\u{202E}cd" — path contains 1 bidirectional control occurrence(s) across 1 affected component(s); first is U+202E RIGHT-TO-LEFT OVERRIDE at scalar offset 2 [component=1] [offset=2] [help=https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa105--bidi-control]
+Scanned 3 unique path(s): 2 error(s), 1 warning(s), 0 note(s).

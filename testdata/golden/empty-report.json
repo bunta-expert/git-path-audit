@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "git-path-audit",
+    "version": "0.0.1"
+  },
+  "source": {
+    "kind": "index"
+  },
+  "summary": {
+    "paths_scanned": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0
+  },
+  "findings": []
+}

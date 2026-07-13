@@ -1,0 +1,6 @@
+/git-path-audit
+/git-path-audit.exe
+/coverage.out
+/coverage.html
+*.test
+.DS_Store

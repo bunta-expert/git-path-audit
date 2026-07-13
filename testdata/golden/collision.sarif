@@ -1,0 +1,72 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "git-path-audit",
+          "semanticVersion": "0.0.1",
+          "rules": [
+            {
+              "id": "GPA103",
+              "name": "ascii-case-collision",
+              "shortDescription": {
+                "text": "Paths collide after ASCII case folding"
+              },
+              "fullDescription": {
+                "text": "Choose names that differ by more than ASCII letter case."
+              },
+              "helpUri": "https://github.com/bunta-expert/git-path-audit/blob/main/docs/RULE_CATALOG.md#gpa103--ascii-case-collision",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "confidence": "definite"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "GPA103",
+          "level": "error",
+          "message": {
+            "text": "paths collide after ASCII-only case folding"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Foo"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "foo"
+                }
+              },
+              "message": {
+                "text": "collision peer foo"
+              },
+              "properties": {
+                "raw_path_base64": "Zm9v",
+                "display_path": "foo"
+              }
+            }
+          ],
+          "properties": {
+            "raw_path_base64": "Rm9v",
+            "display_path": "Foo"
+          }
+        }
+      ]
+    }
+  ]
+}
